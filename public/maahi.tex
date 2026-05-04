@@ -1,0 +1,194 @@
+%-------------------------
+% ATS-Optimized Resume in Latex
+% Muskan Wagh – Software Engineer & Full-Stack Developer
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Muskan Wagh} \\ \vspace{4pt}
+    \small
+    \href{mailto:muskanwagh1608@gmail.com}{muskanwagh1608@gmail.com} \quad
+    \href{https://linkedin.com/in/muskanwagh}{linkedin.com/in/muskanwagh} \quad
+    Indore, India
+\end{center}
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: JavaScript, C++, HTML, CSS} \\[2pt]
+     \textbf{Frameworks and Libraries}{: React.js, Next.js, Node.js, Express.js, Tailwind CSS, Framer Motion} \\[2pt]
+     \textbf{Databases}{: MongoDB} \\[2pt]
+     \textbf{Developer Tools}{: Git, GitHub, VS Code} \\[2pt]
+     \textbf{Concepts}{: Full-Stack Development, REST APIs, Server Components, MERN Stack, Data Structures and Algorithms (DSA), Responsive Design, Component Architecture}
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {SAGE University Indore}{Indore, India}
+      {Bachelor of Technology in Computer Science}{Aug. 2023 -- May 2027}
+      \resumeItemListStart
+        \resumeItem{3rd Year student specializing in MERN Stack Development}
+        \resumeItem{Active participant in technical communities including Google Developers Group on Campus}
+        \resumeItem{Focus areas: scalable system architecture, real-world engineering projects, technical leadership}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Google Student Ambassador}{2025 -- 2026}
+      {Google for Gemini}{Remote / Campus}
+      \resumeItemListStart
+        \resumeItem{Represent Google AI initiatives on campus, promoting Gemini and related AI tools to the student community}
+        \resumeItem{Serve as a liaison between Google and the university, communicating program updates and opportunities}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Sponsorship Co-Lead}{2024 -- 2025}
+      {Google Developers Group on Campus -- SUI Indore}{Indore, India}
+      \resumeItemListStart
+        \resumeItem{Managed end-to-end sponsorship pipeline for technical events, workshops, and community programs}
+        \resumeItem{Built and maintained relationships with industry partners to secure resources and funding}
+        \resumeItem{Recognized as a Founding Team Member of the GDG on Campus chapter at SAGE University Indore}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Campus Ambassador}{2025}
+      {MyCaptain}{Remote}
+      \resumeItemListStart
+        \resumeItem{Led on-campus marketing campaigns and community engagement activities for the ambassador program}
+        \resumeItem{Coordinated student outreach efforts to promote career development resources and workshops}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Campus Representative}{2025}
+      {Pregrad}{Remote}
+      \resumeItemListStart
+        \resumeItem{Drove student outreach and facilitated career development initiatives for the Pregrad platform}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Campus Connect} $|$ \emph{Next.js, Tailwind CSS, Framer Motion}}{2025}
+          \resumeItemListStart
+            \resumeItem{Built a centralized web platform enabling students to discover clubs, organizations, and campus events}
+            \resumeItem{Implemented smooth animations using Framer Motion to deliver an intuitive and engaging user experience}
+            \resumeItem{Designed responsive UI with Tailwind CSS to ensure cross-device compatibility}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Full-Stack Next.js Application} $|$ \emph{Next.js, React, Server Components}}{2024 -- 2025}
+          \resumeItemListStart
+            \resumeItem{Developed a full-stack application leveraging Next.js Server Components and React for optimized performance}
+            \resumeItem{Explored and implemented best practices in web performance, rendering strategies, and scalable architecture}
+          \resumeItemListEnd
+
+
+    \resumeSubHeadingListEnd
+
+
+%-----------CERTIFICATIONS & ACHIEVEMENTS-----------
+\section{Certifications and Achievements}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Full-Stack Development Training}{2024}
+      {Coding Blocks}{Summer Program}
+      \resumeItemListStart
+        \resumeItem{Completed intensive summer training in full-stack engineering covering modern web development practices}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Smart India Hackathon 2025}{2025}
+      {SAGE University Indore}{}
+      \resumeItemListStart
+        \resumeItem{Participated in the national Smart India Hackathon, applying technical skills to solve real-world problems}
+        \resumeItem{Demonstrated teamwork, rapid prototyping, and technical creativity under competition conditions}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-------------------------------------------
+\end{document}
