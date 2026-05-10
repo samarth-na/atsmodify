@@ -177,106 +177,6 @@ function SkillsSelector({
   );
 }
 
-function DynamicListSection({
-  title,
-  description,
-  items,
-  onChange,
-}: {
-  title: string;
-  description: string;
-  items: NamedDescItem[];
-  onChange: (items: NamedDescItem[]) => void;
-}) {
-  const addItem = () => {
-    onChange([...items, { name: "", description: "" }]);
-  };
-
-  const updateItem = (
-    index: number,
-    field: keyof NamedDescItem,
-    value: string,
-  ) => {
-    const next = items.map((item, i) =>
-      i === index ? { ...item, [field]: value } : item,
-    );
-    onChange(next);
-  };
-
-  const removeItem = (index: number) => {
-    onChange(items.filter((_, i) => i !== index));
-  };
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="font-semibold text-lg leading-none">{title}</h3>
-          <p className="mt-1 text-muted-foreground text-sm">{description}</p>
-        </div>
-        <Button type="button" variant="outline" size="sm" onClick={addItem}>
-          <Plus className="size-4" />
-          Add
-        </Button>
-      </div>
-
-      {items.length === 0 && (
-        <div className="rounded-lg border border-dashed p-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            No {title.toLowerCase()} added yet.
-          </p>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={addItem}
-            className="mt-2"
-          >
-            <Plus className="size-4" />
-            Add your first
-          </Button>
-        </div>
-      )}
-
-      <div className="flex flex-col gap-3">
-        {items.map((item, index) => (
-          <Card key={item.id ?? `new-${index}`}>
-            <CardContent className="p-4">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-start gap-2">
-                  <Input
-                    value={item.name}
-                    onChange={(e) => updateItem(index, "name", e.target.value)}
-                    placeholder="Name"
-                    className="flex-1"
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => removeItem(index)}
-                    className="shrink-0 text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
-                </div>
-                <Textarea
-                  value={item.description}
-                  onChange={(e) =>
-                    updateItem(index, "description", e.target.value)
-                  }
-                  placeholder="Description"
-                  rows={3}
-                />
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function SaveableListSection({
   title,
   description,
@@ -293,6 +193,11 @@ function SaveableListSection({
   const [items, setItems] = useState(initialItems);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [addName, setAddName] = useState("");
+  const [addDescription, setAddDescription] = useState("");
 
   const handleSave = async () => {
     setSaving(true);
@@ -304,23 +209,199 @@ function SaveableListSection({
     }
   };
 
+  const startEditing = (index: number) => {
+    setEditingIndex(index);
+    setEditName(items[index].name);
+    setEditDescription(items[index].description);
+  };
+
+  const cancelEditing = () => {
+    setEditingIndex(null);
+  };
+
+  const confirmEdit = () => {
+    if (editingIndex === null) return;
+    setItems((prev) =>
+      prev.map((item, i) =>
+        i === editingIndex
+          ? { ...item, name: editName, description: editDescription }
+          : item,
+      ),
+    );
+    setEditingIndex(null);
+  };
+
+  const addItem = () => {
+    if (!addName.trim() && !addDescription.trim()) return;
+    setItems((prev) => [
+      ...prev,
+      { name: addName, description: addDescription },
+    ]);
+    setAddName("");
+    setAddDescription("");
+  };
+
+  const removeItem = (index: number) => {
+    setItems((prev) => prev.filter((_, i) => i !== index));
+    if (editingIndex === index) setEditingIndex(null);
+  };
+
+  const empty = items.length === 0;
+
   return (
     <div className="flex flex-col gap-4">
-      <DynamicListSection
-        title={title}
-        description={description}
-        items={items}
-        onChange={setItems}
-      />
-      <div className="flex items-center gap-2">
-        {saved && (
-          <span className="text-sm text-emerald-600 font-medium">Saved</span>
-        )}
-        <Button onClick={handleSave} loading={saving} className="self-start">
-          <Save className="size-4" />
-          Save
-        </Button>
+      <div>
+        <h3 className="font-semibold text-lg leading-none">{title}</h3>
+        <p className="mt-1 text-muted-foreground text-sm">{description}</p>
       </div>
+
+      <Card>
+        <CardContent className="p-4">
+          <div className="flex flex-col gap-3">
+            <Input
+              value={addName}
+              onChange={(e) => setAddName(e.target.value)}
+              placeholder="Name"
+            />
+            <Textarea
+              value={addDescription}
+              onChange={(e) => setAddDescription(e.target.value)}
+              placeholder="Description"
+              rows={3}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={addItem}
+              className="self-start"
+              disabled={!addName.trim() && !addDescription.trim()}
+            >
+              <Plus className="size-4" />
+              Add {title}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {empty ? (
+        <div className="rounded-lg border border-dashed p-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            No {title.toLowerCase()} added yet.
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-lg border">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b bg-muted/30">
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Name
+                </th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Description
+                </th>
+                <th className="w-14 px-4 py-2.5" />
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item, i) => {
+                const isEditing = editingIndex === i;
+                const itemKey = item.id ?? `${title}-${i}`;
+
+                if (isEditing) {
+                  return (
+                    <tr
+                      key={`edit-${itemKey}`}
+                      className="border-b last:border-b-0"
+                    >
+                      <td colSpan={3} className="px-4 py-3">
+                        <div className="flex flex-col gap-3">
+                          <div className="flex items-start gap-2">
+                            <Input
+                              value={editName}
+                              onChange={(e) => setEditName(e.target.value)}
+                              placeholder="Name"
+                              className="flex-1"
+                            />
+                            <Button
+                              type="button"
+                              size="sm"
+                              onClick={confirmEdit}
+                            >
+                              <Save className="size-3.5" />
+                              Save
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => removeItem(i)}
+                              className="text-muted-foreground hover:text-destructive"
+                            >
+                              <Trash2 className="size-3.5" />
+                              Delete
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={cancelEditing}
+                            >
+                              Cancel
+                            </Button>
+                          </div>
+                          <Textarea
+                            value={editDescription}
+                            onChange={(e) => setEditDescription(e.target.value)}
+                            placeholder="Description"
+                            rows={3}
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                }
+
+                return (
+                  <tr
+                    key={itemKey}
+                    className="group border-b transition-colors hover:bg-muted/20 last:border-b-0"
+                  >
+                    <td className="px-4 py-3 text-sm font-medium">
+                      {item.name || "\u2014"}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-muted-foreground">
+                      {item.description || "\u2014"}
+                    </td>
+                    <td className="px-4 py-3">
+                      <button
+                        type="button"
+                        onClick={() => startEditing(i)}
+                        className="inline-flex size-7 items-center justify-center rounded-md opacity-0 transition-opacity text-muted-foreground hover:bg-accent hover:text-accent-foreground group-hover:opacity-100"
+                      >
+                        <Pencil className="size-3.5" />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {!empty && (
+        <div className="flex items-center gap-2">
+          {saved && (
+            <span className="text-sm text-emerald-600 font-medium">Saved</span>
+          )}
+          <Button onClick={handleSave} loading={saving} className="self-start">
+            <Save className="size-4" />
+            Save
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
